@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Counter App</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f8ff;
+      color: #222;
+      text-align: center;
+      padding: 50px;
+      transition: background-color 0.5s;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #444;
+    }
+
+    #counter {
+      font-size: 3rem;
+      margin: 20px 0;
+      color: #0066cc;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 15px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+
+    #clickBtn {
+      background-color: #ffcc00;
+    }
+    #clickBtn:hover {
+      background-color: #ffb300;
+      transform: scale(1.1);
+    }
+
+    #resetBtn {
+      background-color: #ff6666;
+    }
+    #resetBtn:hover {
+      background-color: #e63946;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Click Counter</h1>
+  <p id="counter">0</p>
+  <button id="clickBtn">CLICK ME!</button>
+  <button id="resetBtn">RESET</button>
+
+  <script>
+    let count = 0;
+    const counter = document.getElementById("counter");
+    const body = document.body;
+    const colors = ["#f0f8ff", "#ffe4e1", "#e6ffe6", "#fff0f5", "#ffffcc"];
+
+    document.getElementById("clickBtn").addEventListener("click", () => {
+      count++;
+      counter.textContent = count;
+
+      if (count % 10 === 0) {
+        let randomColor = colors[Math.floor(Math.random() * colors.length)];
+        body.style.backgroundColor = randomColor;
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      count = 0;
+      counter.textContent = count;
+      body.style.backgroundColor = "#f0f8ff";
+    });
+  </script>
+</body>
+</html>
+
